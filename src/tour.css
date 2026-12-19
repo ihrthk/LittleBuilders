@@ -1,0 +1,35 @@
+main .enterTown{position:absolute;left:65%;top:4%;width:auto;padding:0 1em;min-height:46px;height:8%;border-radius:30px;border:3px solid white;box-shadow:0 5px #16445a35;background:#0b8274;color:white;font-size:clamp(15px,1.7vw,25px);z-index:4}
+.tour{position:absolute;inset:0;z-index:10;overflow:hidden;touch-action:none;color:#164160;text-align:center;font:800 clamp(16px,2vw,25px)/1.4 system-ui}
+.orbit{position:absolute;inset:0;cursor:grab;touch-action:none}
+.orbit:active{cursor:grabbing}
+.tour button{position:static;width:auto;height:auto;transform:none;display:inline-flex;align-items:center;justify-content:center;min-width:49px;min-height:49px;padding:.42em .9em;background:#fffdf0;color:#173f58;font:inherit;border:2px solid #fff;box-shadow:0 4px #10364433;border-radius:24px;touch-action:manipulation}
+.tourHead,.tourFoot,.tourDialog,.mapTools,.powerBadge{position:absolute;display:flex;align-items:center;justify-content:center;gap:.7em}
+.tourHead{left:3%;right:3%;top:3%;justify-content:space-between;pointer-events:none}
+.tourHead button,.clock{pointer-events:auto}
+.clock{display:flex;border-radius:28px;background:#fdfdf3;padding:3px;box-shadow:0 4px #10364430}
+.clock button{box-shadow:none;border:none;min-height:44px}
+.clock button[aria-pressed=true]{background:#125777;color:white}
+.tourFoot,.tourDialog{left:50%;bottom:3%;transform:translateX(-50%);flex-direction:column;width:94%;gap:.6em;pointer-events:none}
+.tourFoot button,.tourDialog button{pointer-events:auto}
+.tourFoot>div,.tourDialog>div{display:flex;gap:1em;justify-content:center}
+.tour .deliver{background:#ffca39;color:#562e10}
+.tourFoot small,.powerBadge{padding:.45em 1em;background:#123651e8;color:white;border-radius:28px;font-size:clamp(13px,1.6vw,20px)}
+.powerBadge{top:14%;left:3%;pointer-events:none}
+.mapTools{right:2%;top:35%;flex-direction:column}
+.mapTools button{padding:0;border-radius:50%;font-size:26px}
+.tourDialog{bottom:auto;top:50%;transform:translate(-50%,-50%);padding:3vh 2vw;background:#fff9ecf7;box-shadow:0 9px #0b364342;border-radius:30px;width:min(85vw,740px);pointer-events:auto}
+.tourDialog strong{font-size:1.3em}
+.lots{flex-wrap:wrap}
+.lots button,.tourDialog .townCue{background:#daefff;flex-direction:column}
+.lots button small{font-size:.8em}
+.tourDialog .townCue{font-size:1.25em;font-family:Georgia,serif}
+.parcels button{background:#e1f6e5;width:min(32vw,260px);height:27vh}
+.parcels svg{width:100%;height:95%}
+.parcels button.focusGoods{outline:6px solid orange}
+@media (max-width:800px){main .enterTown{left:64%;font-size:14px;padding:0 .55em}.tour button{padding:.4em .7em}.tour .mapTools button{padding:0}}
+@media (max-height:580px){.tourDialog{gap:8px}.lots{gap:9px!important}.tour button{min-height:42px}.powerBadge{top:17%}}
+.tour .resident{position:absolute;transform:translate(-50%,-50%);width:64px;height:68px;touch-action:none;background:none;box-shadow:none;border:0}
+.resident span{position:absolute;bottom:92%;font:800 14px/21px system-ui;letter-spacing:2px;border-radius:10px;background:#fffcf1;padding:0 6px 0 8px;box-shadow:0 3px #1f41574a;pointer-events:none}
+.resident span:after{content:'';position:absolute;left:14px;bottom:-5px;border-top:6px solid #fffcf1;border-left:5px solid transparent;border-right:5px solid transparent}
+.powerBadge{top:auto;bottom:4%;left:2%}
+@media(max-width:840px){.powerBadge{bottom:13%;font-size:12px;left:1%}}

@@ -1,0 +1,36 @@
+.academyEntry{top:auto;left:auto;right:4%;bottom:5%;width:auto;padding:0 22px;height:56px;background:#147c76;color:white;border:4px solid white;font-size:20px;border-radius:26px;transform:none}
+.academy{position:absolute;inset:0;z-index:20;background:linear-gradient(#9de1ff,#f3fbea);color:#16426a;overflow:auto;touch-action:pan-y;text-align:center;font:700 18px/1.5 system-ui;padding:3vh 4vw}
+.studyPanel{margin:auto;max-width:950px;padding:20px;background:#fffef6;border-radius:32px;box-shadow:0 8px 0 #417b921f}
+.academy button,.vault button,.vault label{position:static;transform:none;display:inline-flex;align-items:center;justify-content:center;flex-direction:row;width:auto;height:auto;min-height:46px;border:0;border-radius:17px;padding:8px 15px;background:#d9f2ff;color:#134268;font:800 17px/1.35 system-ui;box-shadow:0 4px #a4d4e9;cursor:pointer;touch-action:manipulation}
+.academy h2,.academy h3{position:static;transform:none;width:auto;margin:18px auto;font-size:26px;line-height:1.45;color:#16426a}
+.campHead,.pipPlan,.pipPlan>div,.bandRow,.studyChoices{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.campHead strong{font-size:26px}
+.pipPlan{padding:15px;background:#e7f6e2;border-radius:20px;color:#186654;margin:18px auto}
+.pipPlan>div{gap:24px;font-size:22px}
+.academy small,.vault small{display:block;font:600 14px/1.6 system-ui;color:#496778}
+.academy button[aria-pressed=true],.pipPlan button,.academy .submitStudy,.academy .sayLine{color:white;background:#107969;box-shadow:0 4px #07534a}
+.bandRow,.studyChoices{justify-content:center}
+.unitGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+.unitGrid button{flex-direction:column;font-size:22px;background:#fff0bb;box-shadow:0 4px #e4bd67;min-height:80px}
+.unitGrid button:nth-child(3n){background:#e3efff;box-shadow:0 4px #97c5e3}
+.studyChoices{margin:22px auto;gap:18px}
+.studyChoices button{min-width:110px;min-height:90px;font-size:30px}
+.studyChoices svg{width:120px;height:110px}
+.lesson[data-band="1"] .studyChoices button{font-size:65px}
+.academy button:disabled{opacity:.55}
+.passage{margin:22px auto;padding:24px;border-radius:24px;background:#fff3cb;font-size:26px;max-width:740px}
+.lesson textarea{display:block;user-select:text;-webkit-user-select:text;touch-action:auto;margin:20px auto;width:90%;font:500 22px/1.6 system-ui;padding:12px;border:3px solid #8abbd4;border-radius:15px}
+.lesson{overflow-wrap:anywhere}
+.lesson>button,.vault button,.vault label{margin:8px}
+.vault input{display:none}
+@media(max-width:750px){.unitGrid{grid-template-columns:repeat(3,1fr)}.academy{padding:10px}.studyPanel{padding:12px}.unitGrid button{font-size:17px}.campHead strong{font-size:20px}.academyEntry{font-size:16px;padding:0 10px}}
+.academy p{position:static;margin:15px auto;width:auto;line-height:1.55}
+.book .vault button,.book .vault label{width:auto;min-width:110px;white-space:nowrap;height:auto;position:static;padding:8px 14px}
+.academy .soundMatch button{font-size:22px;margin:8px}
+.academy .soundMatch button[aria-pressed=true]{background:#117b71;color:white}
+.academy .soundMatch{margin:20px auto}
+.discoveryUI .riverWin{top:25%}
+.storyStrip{display:flex;justify-content:center;gap:14px;margin:18px auto}
+.storyStrip div{background:linear-gradient(#b8e5ff 64%,#a0d98e 64%);display:flex;border:4px solid white;border-radius:20px;box-shadow:0 4px #aaced8;align-items:center;justify-content:center;min-height:125px;flex:1;font-size:clamp(34px,5vw,68px)}
+.storyStrip svg{width:30%}
+.lesson[data-band="1"] .studyChoices svg{width:95px;height:87px}

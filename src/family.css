@@ -1,0 +1,23 @@
+.familyEntry{top:auto;left:auto;right:calc(4% + 190px);bottom:5%;width:auto;padding:0 20px;height:56px;border:4px solid white;border-radius:28px;font-size:20px;background:#ffcf53;color:#533410;box-shadow:0 5px #ac681e}
+.family{position:absolute;z-index:25;inset:0;background:radial-gradient(ellipse at 20% 0%,#fff7cc,transparent 42%),linear-gradient(165deg,#88d9f9 20%,#cceeed 75%,#a0dba6);overflow:auto;touch-action:pan-y;color:#163d55;font:700 clamp(16px,2vw,24px)/1.45 system-ui;text-align:center;padding:3vh 4vw}
+.familyWrap{margin:auto;max-width:1040px;border-radius:32px;background:#fffdf4;padding:clamp(14px,2.3vw,28px);box-shadow:0 8px #34708235}
+.family header,.family nav,.familyActions,.familyCards{position:static;display:flex;align-items:center;justify-content:center;gap:1.5vw;flex-wrap:wrap}
+.family header{justify-content:space-between;padding:0 0 14px;border-bottom:2px dashed #d7e6df}
+.family strong{font-size:1.34em}
+.family button{position:static;display:inline-flex;transform:none;align-items:center;justify-content:center;flex-direction:column;background:#d9f1fd;color:#194661;min-height:54px;width:auto;height:auto;font:800 clamp(16px,2vw,24px)/1.35 system-ui;padding:10px 20px;border:0;box-shadow:0 5px #a6cede;border-radius:18px;touch-action:manipulation}
+.family button:active:enabled{transform:translateY(3px)}
+.family nav,.familyLine,.familyActions,.familyEnd{margin:2.4vh auto}
+.familyLine,.family small{font-size:.88em;color:#386378}
+.family nav button[aria-pressed=true],.familyActions button:first-child{background:#147c73;color:white;box-shadow:0 5px #125451}
+.familyActions button:nth-child(2){background:#ffd25c;color:#553904;box-shadow:0 5px #d39a36}
+.familyActions button:disabled{opacity:.6}
+.familyCards button,.familyCards>div{width:44%;min-height:clamp(170px,33vh,350px);padding:12px;background:#e4f6ff;border:5px solid white;border-radius:30px;box-shadow:0 5px #b8d8de,0 0 0 2px #c0e0e4;opacity:1}
+.familyCards svg{width:94%;height:clamp(130px,25vh,260px);display:block;margin:auto}
+.familyCards button.glow{border-color:#ffbd29;background:#fff1b5}
+.familyBoard{background:#e3f5eb;min-height:33vh;display:grid;place-content:center;gap:12px;border-radius:28px;padding:12px}
+.radio{border-radius:50%;font-size:54px;line-height:100px;width:100px;margin:auto;color:#fff;background:#147c73;box-shadow:0 0 0 10px #c3e6d2}
+.familyStats{font-size:16px;text-align:left;padding:10px;color:#244f5e}
+.familyStats summary{cursor:pointer;padding:7px 0}
+.familyStats>div{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;margin:8px 0;gap:4px}
+@media(max-width:750px){.familyEntry{right:calc(4% + 148px);font-size:16px;padding:0 10px}.family button{padding:8px 12px}}
+@media(orientation:portrait){main .familyEntry,main .academyEntry{top:37%;bottom:auto;width:39%;font-size:clamp(14px,2.7vw,23px);padding:0 6px}main .familyEntry{left:9%;right:auto}main .academyEntry{right:9%}.family{padding:2vh 2vw}.familyCards button,.familyCards>div{min-height:18vh}.familyCards svg{height:16vh}}

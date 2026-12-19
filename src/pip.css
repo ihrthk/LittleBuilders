@@ -1,0 +1,41 @@
+.littlePip{display:block;width:100%;height:100%;overflow:visible}
+.littlePip .face{transform-origin:80px 70px}
+.littlePip .handL{transform-origin:59px 95px}
+.littlePip .handR{transform-origin:102px 95px}
+.littlePip.wave .handR{animation:wavePip .52s ease-in-out 6 alternate}
+.littlePip.think .face{transform:rotate(-9deg)}
+.littlePip.think .handR{transform:rotate(-84deg)}
+.littlePip.left .handL{transform:rotate(25deg) scale(1.27)}
+.littlePip.right .handR{transform:rotate(-25deg) scale(1.27)}
+.littlePip.yay .handR{transform:rotate(-74deg)}
+.littlePip.yay .handL{transform:rotate(74deg)}
+.littlePip.yay .bot{animation:jumpPip .55s ease-out 2}
+@keyframes wavePip{from{transform:rotate(-68deg)}to{transform:rotate(-110deg)}}
+@keyframes jumpPip{50%{transform:translateY(-13px)}}
+.outing .coachBtn{position:absolute;left:50%;top:14%;transform:translateX(-50%);width:min(12vw,13vh);height:min(12vw,13vh);min-width:62px;min-height:55px;padding:0;border:0;background:none;box-shadow:none;z-index:3;opacity:1}
+.outing .coachBtn.left{left:39%}.outing .coachBtn.right{left:61%}
+.outing .coachBtn span{position:absolute;left:95%;top:20%;background:#fff8df;border-radius:24px 24px 24px 3px;padding:.5em .8em;font-size:clamp(14px,1.6vw,22px);width:max-content;max-width:32vw;box-shadow:0 4px #1952661a}
+.outing .coachBtn.right span{right:95%;left:auto}
+.outing.atPark .coachBtn{top:17%}
+.book .pipSettings button{width:auto;height:auto;min-height:44px;padding:10px;margin:4px 10px;background:#dfebee;color:#204566;font-size:16px}
+.book .pipSettings button[aria-pressed=true]{color:white;background:#147968}
+@media(prefers-reduced-motion:reduce){.littlePip *{animation:none!important}}
+main .pipStory{position:absolute;z-index:5;top:4%;left:auto;right:38%;width:auto;min-height:49px;padding:0 1em;background:#115d80;color:#fff;border:3px solid white;box-shadow:0 4px #16324533;border-radius:35px;font-size:clamp(15px,1.85vw,30px)}
+.dayFinish .littlePip{width:13vh;height:13vh}
+.outing .dayFinish>div{flex-wrap:wrap}
+.parkSign{position:absolute;left:2%;top:19%;width:9%;pointer-events:none;filter:drop-shadow(1px 4px 0 #2343)}
+.signArt{display:block;width:100%}
+.workshop{background:radial-gradient(ellipse at 20% 15%,#fff5,transparent 46%),linear-gradient(#8cdcff,#dfefea 65%,#a6d967 65%,#91c866 76%,#ffdb93 76%)}
+.shopPip,.shopItems,.signPost{position:absolute;left:50%;top:24%;transform:translate(-50%,-50%);display:flex;justify-content:center;gap:2vw;align-items:center;width:96%}
+.shopPip svg{width:16vh;height:16vh}
+.shopPip span{font:800 clamp(21px,3vw,40px)/1.2 Georgia,serif;max-width:62vw;background:#fffef4;box-shadow:0 5px #27486926;padding:.6em 1em;border-radius:28px 28px 28px 3px}
+.shopItems{top:54%}
+.shopItems button{width:min(35vw,42vh);height:29vh;padding:1vw;border-radius:32px;background:#fffdf5;border:5px solid white;opacity:1}
+.shopItems button.lit{border-color:#ffae13;box-shadow:0 0 0 6px white}
+.shopItems svg{width:93%;height:98%}
+.signPost{height:42%;top:55%}
+.woodPole{width:4vh;height:86%;align-self:flex-end;border-radius:1vh;background:linear-gradient(90deg,#a45229,#eba04c,#b8632c);border:3px solid #62361d}
+.signPost .liftSign{position:absolute;left:50%;transform:translate(-50%,-50%);background:none;box-shadow:none;border:0;touch-action:none;opacity:1;width:min(34vh,46vw);padding:0}
+.liftSign span{position:absolute;left:100%;padding:0 .5em;background:#fff4be;border-radius:50%;font-size:2em}
+@media(orientation:portrait){main .pipStory{top:26%;right:9%;font-size:2.6vw}}
+.parkSign:before{content:"";position:absolute;background:linear-gradient(90deg,#ad592c,#ebad66,#ad592c);top:70%;left:39%;height:29vh;width:13%;z-index:-1;border-radius:8px}

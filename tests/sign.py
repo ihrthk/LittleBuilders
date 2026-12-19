@@ -1,0 +1,61 @@
+import os
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROME'),args=['--enable-unsafe-swiftshader'])
+ p=b.new_page(viewport={'width':1000,'height':750},has_touch=True)
+ p.set_default_timeout(30000)
+ errors=[]
+ p.on('pageerror',lambda e:(print(str(e)),errors.append(str(e))))
+ p.on('console',lambda e:print(e.text[:300]) if e.type=='error' else None)
+ if os.getenv("QUICK"):p.add_init_script("const start=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(...args){this.playbackRate.value=4;return start.apply(this,args)}")
+ p.goto(Path('Dig.html').resolve().as_uri())
+ def shot(name):
+  p.wait_for_timeout(580);p.screenshot(path=name+'.png')
+ session=p.context.new_cdp_session(p)
+ def drag(x,y,u,v):
+  for event,points in [('touchStart',[dict(x=x,y=y,id=0)]),('touchMove',[dict(x=u,y=v,id=0)]),('touchEnd',[])]:
+   session.send('Input.dispatchTouchEvent',dict(type=event,touchPoints=points))
+ p.set_default_timeout(45000)
+ def tap(s):p.locator(s).first.tap()
+ def piece(x):tap('[data-piece="'+x+'"]:enabled')
+ tap('.pipStory')
+ piece('excavator')
+ p.locator('[data-piece="truck"].lit:enabled').wait_for()
+ shot('truck22')
+ piece('truck')
+ p.locator('.shopItems button:enabled').first.wait_for()
+ line=p.locator('.shopPip span').inner_text()
+ print(line)
+ piece('Blue' if 'blue' in line else 'Yellow')
+ shot('colors22')
+ piece('Pink')
+ piece('Heart')
+ lift=p.locator('.liftSign:enabled')
+ lift.wait_for()
+ a=lift.bounding_box()
+ drag(a['x']+a['width']/2,a['y']+a['height']/2,500,245)
+ p.locator('[data-shop="5"]').wait_for()
+ shot('sign22')
+ tap('.workshop .advance')
+ p.wait_for_timeout(900);print('after',p.locator('main').get_attribute('data-page'),p.evaluate("localStorage.getItem('lb:pip')"))
+ p.locator('.parkSign').wait_for()
+ p.locator('.rehear:enabled').wait_for(timeout=14000)
+ shot('park22')
+ tap('.outing header button')
+ tap('.atlas .back')
+ tap('.parents')
+ tap('.pipSettings button')
+ assert p.locator('.pipSettings button').get_attribute('aria-pressed')=='false'
+ shot('settings22')
+ with p.expect_download() as dl:tap('.vault button')
+ file=dl.value.path()
+ p.evaluate('localStorage.clear()')
+ p.locator('.vault input').set_input_files(file)
+ p.get_by_text('确认覆盖并刷新').tap()
+ tap('.primary')
+ tap('.rideEntry')
+ p.locator('.parkSign').wait_for()
+ assert p.evaluate("JSON.parse(localStorage.getItem('lb:pip'))")=={'automatic':False,'sign':{'color':'Pink','shape':'Heart'}}
+ assert not errors
+ print('PASS')

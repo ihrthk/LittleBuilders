@@ -1,0 +1,1 @@
+{"id":"L0-U01-001","title":"Let's dig!","targets":["dig","sand"],"mode":"explore","evidence":"exposureOnly","lines":[{"on":"sand.tap","say":"Sand!"},{"on":"bucket.scoop","say":"Dig!"},{"on":"bucket.lift","say":"Up!"},{"on":"truck.loaded","say":"We did it!"}],"repeatCooldownMs":5000,"speechRequired":false}
