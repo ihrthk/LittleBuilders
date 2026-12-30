@@ -8,7 +8,8 @@
 //   LB_INLINE_MEDIA=1   导出单文件离线版（Dig.html）时用：资源全部留在程序包里
 // ============================================
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, renameSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { defineConfig } from 'vite';
 
 const BANKS = ['gentle', 'clips'];
@@ -76,6 +77,15 @@ function splitMedia(keepInline) {
         fileName: '_headers',
         source: [`${p}/voice/*`, '  Cache-Control: public, max-age=31536000, immutable', '', `${p}/assets/*`, '  Cache-Control: public, max-age=31536000, immutable', ''].join('\n'),
       });
+    },
+
+    writeBundle(options) {
+      // 部署时文件放在 dist-web/little-builders/ 里（网址前缀要和目录层级一致），
+      // 但 Cloudflare 只认整个目录最外层的 _headers，所以把它挪到上一级
+      if (keepInline || base === '/') return;
+      const inner = join(options.dir, '_headers');
+      const outer = join(dirname(options.dir), '_headers');
+      if (existsSync(inner)) renameSync(inner, outer);
     },
   };
 }

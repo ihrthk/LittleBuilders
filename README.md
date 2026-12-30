@@ -115,11 +115,11 @@ Mac 不用另外装 Python，装过「命令行开发者工具」的电脑都有
 | 命令 | 用途 | 产物 | 网址根路径 |
 | --- | --- | --- | --- |
 | `pnpm build` | 在家里用 | `dist/` | `/` |
-| `pnpm run build:web` | 部署 | `dist-web/` | `/little-builders/` |
+| `pnpm run build:web` | 部署 | `dist-web/little-builders/` | `/little-builders/` |
 | `pnpm run export` | 生成单文件离线版 `Dig.html` | `Dig.html` | 不需要 |
-| `pnpm run deploy` | 构建并发布到 Cloudflare | `dist-web/` | `/little-builders/` |
+| `pnpm run deploy` | 构建并发布到 Cloudflare | `dist-web/little-builders/` | `/little-builders/` |
 
-- `wrangler.jsonc` 里写的是 `yunxiao.love/little-builders*`，换域名或换路径时改这里，并把 `build:web` 里的 `--base` 改成一致。
+- 网址前缀必须和文件目录层级一致：Cloudflare 按 `yunxiao.love/little-builders/xxx` 去找 `dist-web/little-builders/xxx`。所以 `build:web` 的 `--base`、`--outDir` 末段和 `wrangler.jsonc` 里的路由三处要写成同一个前缀，换路径时三处一起改。
 - 部署版的首页带有「不收录」标记，搜索引擎不会收录。
 - 存档保存在浏览器里，按「地址加端口」区分。线上地址、本地地址、离线单文件是三份互不相通的存档，可以在「家长中心 → 家庭存档」导出再导入。
 - `Dig.html` 是上游入库的原版，功能与现在执行 `pnpm run export` 生成的一样。

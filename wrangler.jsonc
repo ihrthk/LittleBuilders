@@ -5,7 +5,9 @@
   "compatibility_date": "2025-06-01",
   "workers_dev": false,
 
-  // 静态文件在 dist-web/ 下，由 pnpm run build:web 生成
+  // 静态文件在 dist-web/ 下，由 pnpm run build:web 生成。
+  // 文件放在 dist-web/little-builders/ 里：Cloudflare 要求网址前缀和目录层级一致，
+  // 它按 /little-builders/xxx 去找 dist-web/little-builders/xxx
   "assets": {
     "directory": "./dist-web",
     "html_handling": "auto-trailing-slash",
