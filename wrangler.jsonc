@@ -11,8 +11,8 @@
   "assets": {
     "directory": "./dist-web",
     "html_handling": "auto-trailing-slash",
-    // 这个站是单页应用，没有自己的 404 页面：找不到的地址一律回首页
-    "not_found_handling": "single-page-application"
+    // 找不到的地址走 404.html。构建时把它生成成游戏首页的样子，地址打错也能进游戏
+    "not_found_handling": "404-page"
   },
 
   // 只接管 yunxiao.love/little-builders 及其下面的路径，不影响站点其它部分

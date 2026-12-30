@@ -8,7 +8,7 @@
 //   LB_INLINE_MEDIA=1   导出单文件离线版（Dig.html）时用：资源全部留在程序包里
 // ============================================
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, renameSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, renameSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -86,6 +86,9 @@ function splitMedia(keepInline) {
       const inner = join(options.dir, '_headers');
       const outer = join(dirname(options.dir), '_headers');
       if (existsSync(inner)) renameSync(inner, outer);
+      // 找不到的地址回不到首页（Cloudflare 只认整个目录最外层的首页，而首页在带前缀的子目录里），
+      // 所以放一个 404 页面，内容就是游戏首页：地址打错也能进游戏，不会看到空白页
+      copyFileSync(join(options.dir, 'index.html'), join(options.dir, '404.html'));
     },
   };
 }
