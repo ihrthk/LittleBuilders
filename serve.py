@@ -2,8 +2,24 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import errno
 import ipaddress
 import socket
+import sys
+
+DEFAULT_PORT = 8080
+
+def port_from(argv):
+    """The port to listen on: 8080 unless given as `--port 8090` or `8090`."""
+    args = list(argv)
+    if '--port' in args:
+        i = args.index('--port')
+        if i + 1 < len(args):
+            return int(args[i + 1])
+        raise SystemExit('Missing number after --port, e.g. --port 8090.')
+    if args and args[0].isdigit():
+        return int(args[0])
+    return DEFAULT_PORT
 
 def lan_ips():
     """Home-LAN IPv4 addresses, most likely Wi-Fi first.
@@ -29,16 +45,29 @@ def lan_ips():
 def main():
     root = Path(__file__).resolve().parent / 'dist'
     if not (root / 'index.html').is_file():
-        raise SystemExit('Missing dist/index.html. Extract the entire ZIP first.')
+        raise SystemExit('Missing dist/index.html. Build once (pnpm install && pnpm build), '
+                         'or extract the entire ZIP.')
+    port = port_from(sys.argv[1:])
     handler = partial(SimpleHTTPRequestHandler, directory=str(root))
-    with ThreadingHTTPServer(('', 8080), handler) as server:
+    try:
+        server = ThreadingHTTPServer(('', port), handler)
+    except OSError as e:
+        # Windows reports its own code (10048) for a taken port.
+        taken = getattr(errno, 'WSAEADDRINUSE', errno.EADDRINUSE)
+        if e.errno in (errno.EADDRINUSE, taken):
+            raise SystemExit(
+                f'Port {port} is already used by another program.\n'
+                'Close that program, or pick another port: python serve.py --port 8090\n'
+                'Saves are kept per address and port, so another port starts a fresh save.')
+        raise
+    with server:
         print('Little Builders 0.0.23 - use on trusted home Wi-Fi only.')
-        print('PC: http://localhost:8080')
+        print(f'PC: http://localhost:{port}')
         ips = lan_ips()
         if ips:
-            print(f'iPad Safari: http://{ips[0]}:8080')
+            print(f'iPad Safari: http://{ips[0]}:{port}')
             for ip in ips[1:]:
-                print(f'  (other, try if the above fails: http://{ip}:8080)')
+                print(f'  (other, try if the above fails: http://{ip}:{port})')
         else:
             print('Use the Wi-Fi IPv4 address of this PC on the iPad.')
         print('Press Ctrl+C to stop.')
