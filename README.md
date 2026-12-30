@@ -108,6 +108,22 @@ Mac 不用另外装 Python，装过「命令行开发者工具」的电脑都有
 - 8080 端口被别的程序占用时，窗口会给出提示。换一个端口启动：`python3 serve.py --port 8090`，或在 Start-Mac.command 最后一行的 `python3 serve.py "$@"` 后面加上 `--port 8090`。存档按「地址加端口」保存，换端口后是一份新的存档，原进度不会丢。
 - Windows 的启动方式不变，仍是双击 Start-Windows.cmd，同样支持 `--port`。
 
+## 部署到自己的网址
+
+上游把 994 段配音和 4 张图全部塞在一个程序包里，有 51MB，超过了 Cloudflare 单个文件 25MB 的上限。这个副本在构建时把它们拆成独立文件，程序包降到约 1.4MB，配音用到哪段才下载哪段。原始数据 `src/clips.json`、`src/gentle.json` 和 `art/` 没有改动，拆包规则在 `vite.config.js`。
+
+| 命令 | 用途 | 产物 | 网址根路径 |
+| --- | --- | --- | --- |
+| `pnpm build` | 在家里用 | `dist/` | `/` |
+| `pnpm run build:web` | 部署 | `dist-web/` | `/little-builders/` |
+| `pnpm run export` | 生成单文件离线版 `Dig.html` | `Dig.html` | 不需要 |
+| `pnpm run deploy` | 构建并发布到 Cloudflare | `dist-web/` | `/little-builders/` |
+
+- `wrangler.jsonc` 里写的是 `yunxiao.love/little-builders*`，换域名或换路径时改这里，并把 `build:web` 里的 `--base` 改成一致。
+- 部署版的首页带有「不收录」标记，搜索引擎不会收录。
+- 存档保存在浏览器里，按「地址加端口」区分。线上地址、本地地址、离线单文件是三份互不相通的存档，可以在「家长中心 → 家庭存档」导出再导入。
+- `Dig.html` 是上游入库的原版，功能与现在执行 `pnpm run export` 生成的一样。
+
 ## 闪闪现在怎么玩
 
 12 章共有 120 个任务步骤。第一次可从「自由施工」挖一铲沙，玩够后再到「去闯关 → 幼儿园」。不需要先完成前十章。

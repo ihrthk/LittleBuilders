@@ -7,9 +7,9 @@ import {levels,loadWins,advance,instruction,bay,rockPos,pickRock} from './chapte
 import {objectAt} from './lesson.mjs'
 import {play,stop,lines,startSound} from './sound'
 import {Icon} from './practice'
-import town from '../art/town.png?inline'
-import home from '../art/home.png?inline'
-import grass from '../art/map.png?inline'
+import town from '../art/town.png?url'
+import home from '../art/home.png?url'
+import grass from '../art/map.png?url'
 const positions=[[14,40],[29,31],[44,39],[59,30],[75,38],[85,61],[70,73],[54,65],[38,74],[21,63]]
 const targets:Record<string,number[]>={truck:[755,360],excavator:[165,296],dig:[465,410],up:[460,282],down:[460,350],pour:[678,255]}
 function fresh(id=0){

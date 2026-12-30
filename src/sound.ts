@@ -1,8 +1,10 @@
-import clips from './clips.json'
-import gentle from './gentle.json'
+// 两档配音的清单（声音编号 → 文件路径），由 vite.config.js 在构建时生成。
+// 原来是直接读 src/clips.json 和 src/gentle.json 里的一大包 base64，现在每段配音是一个小文件，用到才下载
+import banks from 'virtual:voice-banks'
 import prompts from '../content/prompts.json'
 const lines:Record<string,string>=prompts
-const banks:Record<string,string>[]=[gentle,clips]
+// 网址的根路径：本地是 /，部署后是 /little-builders/
+const base=import.meta.env.BASE_URL
 const buffers=new Map<string,AudioBuffer>()
 let playing:AudioBufferSourceNode|undefined
 let sequence=0,delay=0,busy=false
@@ -65,7 +67,11 @@ export function play(id:string,done?:()=>void){
  function begin(){
  if(!ac||!bank[id])return fallback()
  const cached=buffers.get(key)
- ac.resume().then(()=>cached?run(cached):ac.decodeAudioData(Uint8Array.from(atob(bank[id]),c=>c.charCodeAt(0)).buffer).then(run)).catch(fallback)
+ // 导出单文件版时，配音直接写在程序包里（地址以 data: 开头），这时不能再拼网址根路径
+ const path=bank[id],url=path.startsWith('data:')?path:base+path
+ // 把一段配音取回来解码。失败（比如断网）时改用浏览器自带的朗读
+ const download=fetch(url).then(r=>{if(!r.ok)throw new Error(`voice ${r.status}`);return r.arrayBuffer()}).then(b=>ac.decodeAudioData(b))
+ ac.resume().then(()=>cached?run(cached):download.then(run)).catch(fallback)
  }
  begin()
 }
